@@ -54,6 +54,13 @@ class Talo:
             print(
                 f"Virhe: Hissiä numero {hissi_numero} ei ole. Talossa on {self.hissien_lkm} hissiä (numerot 0-{self.hissien_lkm - 1}).")
 
+    def palohalytys(self):
+        print("\n🚨🚨🚨 PALOHÄLYTYS! 🚨🚨🚨")
+        print("Kaikki hissit siirtyvät pohjakerrokseen!")
+        for i in range(self.hissien_lkm):
+            print(f"\n--- Hissi {i} siirtyy pohjakerrokseen ---")
+            self.hissit[i].siirry_kerrokseen(self.alin_k)
+
 
 def main():
     # Testataan ensin pelkkää hissiä (tehtävä 1)
@@ -80,6 +87,20 @@ def main():
 
     # Testataan virheellinen hissin numero
     talo.aja_hissia(5, 4)  # Ei ole hissiä numero 5
+
+    # Tehtävä 3: Palohälytys
+    print("\n\n=== Tehtävä 3: Palohälytys ===")
+    print("Hissit ovat eri kerroksissa ennen palohälytystä:")
+    print(f"Hissi 0: kerros {talo.hissit[0].nykyinen}")
+    print(f"Hissi 1: kerros {talo.hissit[1].nykyinen}")
+    print(f"Hissi 2: kerros {talo.hissit[2].nykyinen}")
+
+    # Käynnistetään palohälytys
+    talo.palohalytys()
+
+    print("\nPalohälytyksen jälkeen kaikki hissit ovat pohjakerroksessa:")
+    for i in range(talo.hissien_lkm):
+        print(f"Hissi {i}: kerros {talo.hissit[i].nykyinen}")
 
 
 if __name__ == "__main__":
